@@ -153,7 +153,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2
           <p class="ven"><i>npj Digital Medicine</i> <span>2026</span></p>
           <p class="hon">BME Faculty Excellence Award</p>
           <p class="sum">Treating an OCT volume like a video lets a video foundation model learn from the whole scan, outperforming 2D foundation models across five datasets (mean AUROC 0.94 vs 0.90).</p>
-          <p class="pl"><a href="https://www.nature.com/articles/s41746-026-02496-7">Paper</a> · <a href="https://github.com/aim-lab/oct-fm-slices-to-volumes">Code</a> · <a href="posters/Judkiewicz_IMVC_2026.pdf">Poster</a> · <a class="vid" href="videos/slices-to-volumes.mp4">Video</a></p>
+          <p class="pl"><a href="https://www.nature.com/articles/s41746-026-02496-7">Paper</a> · <a href="https://github.com/aim-lab/oct-fm-slices-to-volumes">Code</a> · <a href="posters/Judkiewicz_IMVC_2026.pdf">Poster</a> · <a class="vid" href="videos/slices-to-volumes.mp4" data-title="Shifting the retinal foundation models paradigm from slices to volumes" data-poster="images/video-poster.jpg">Video</a></p>
         </div>
       </article>
       <article class="pub">
@@ -163,7 +163,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2
           <p class="au"><b>R. Judkiewicz</b>, A. Shaked, N. Friedmann, D. Hanuka, J. Hanhart, J. A. Behar</p>
           <p class="ven"><i>Machine Learning: Health</i> <span>2026</span></p>
           <p class="sum">Detecting carotid stenosis, a major stroke risk factor, from routine near-infrared retinal images with a DINOv3 vision transformer and vessel biomarkers.</p>
-          <p class="pl"><a href="https://iopscience.iop.org/article/10.1088/3049-477X/ae5aa5">Paper</a> · <a href="posters/Judkiewicz_Faculty_Retreat_2026.pdf">Poster</a></p>
+          <p class="pl"><a href="https://iopscience.iop.org/article/10.1088/3049-477X/ae5aa5">Paper</a> · <a href="posters/Judkiewicz_Faculty_Retreat_2026.pdf">Poster</a> · <a class="vid" href="videos/carotid-stenosis.mp4" data-title="Machine learning for carotid stenosis identification from infrared fundus images" data-poster="images/carotid-video-poster.jpg">Video</a></p>
         </div>
       </article>
     </div>
@@ -239,10 +239,10 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2
 .vx:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .vcap{position:absolute;top:-44px;left:2px;right:60px;color:#fff;font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
-<dialog class="vd" id="vd" aria-label="Video explanation of the npj Digital Medicine paper">
-  <p class="vcap">Shifting the retinal foundation models paradigm from slices to volumes</p>
+<dialog class="vd" id="vd" aria-label="Paper video">
+  <p class="vcap" id="vcap"></p>
   <button class="vx" type="button" aria-label="Close video">&times;</button>
-  <video id="vv" controls playsinline preload="none" poster="images/video-poster.jpg"></video>
+  <video id="vv" controls playsinline preload="none"></video>
 </dialog>
 <script>
 {
@@ -252,6 +252,9 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2
     document.querySelectorAll('a.vid').forEach(a => a.addEventListener('click', e => {
       e.preventDefault();
       v.src = a.getAttribute('href');
+      v.poster = a.dataset.poster || '';
+      document.getElementById('vcap').textContent = a.dataset.title || '';
+      d.setAttribute('aria-label', 'Video: ' + (a.dataset.title || 'paper'));
       d.showModal();
       v.play().catch(() => {});
     }));
